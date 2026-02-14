@@ -1,0 +1,24 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+<div class="header">
+    <h1>My Tasks</h1>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">Add Task</a>
+</div>
+
+<ul class="task-list">
+    {% for task in tasks %}
+    <li class="task-item">
+        <span class="task-title {% if task.completed %}task-completed{% endif %}">
+            {{ task.title }}
+        </span>
+        <div class="task-actions">
+            <a href="{% url 'task_update' task.pk %}" class="edit-link">Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="delete-link">Delete</a>
+        </div>
+    </li>
+    {% empty %}
+    <li class="empty-state">No tasks yet. Add one to get started!</li>
+    {% endfor %}
+</ul>
+{% endblock %}
